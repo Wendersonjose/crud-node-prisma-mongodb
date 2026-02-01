@@ -39,7 +39,8 @@ Certifique-se de ter instalado em sua máquina:
    DATABASE_URL="sua_string_de_conexao_mongodb_aqui"
    ```
 
-   Exemplo: `DATABASE_URL="mongodb+srv://user:password@cluster.mongodb.net/meubanco?retryWrites=true&w=majority"`
+   Exemplo: Exemplo: `DATABASE_URL="mongodb+srv://<username>:<password>@<cluster-url>/<database>?retryWrites=true&w=majority"`
+
 
 4. **Gere o cliente do Prisma**:
 
