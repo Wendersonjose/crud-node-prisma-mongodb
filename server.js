@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import { PrismaClient } from './generated/prisma/index.js'
 
 /**
@@ -10,6 +11,7 @@ const app = express();
 
 // Middleware para permitir que a aplicação interprete JSON no corpo das requisições
 app.use(express.json());
+app.use(cors());
 
 /**
  * Cria um novo usuário.
@@ -21,19 +23,38 @@ app.use(express.json());
  * @param {number} req.body.age - A idade do usuário.
  * @returns {object} 201 - O objeto do usuário criado.
  */
-app.post('/usuarios', async (req, res) => {
+app.post("/usuarios", async (req, res) => {
+  try {
+    const { email, name, age } = req.body;
 
-   await prisma.user.create({
-        data: {
-            email: req.body.email,
-            name: req.body.name,    
-            age: req.body.age
-        }
-    })
+    // validação básica
+    if (!email || !name || age === undefined) {
+      return res.status(400).json({
+        error: "Campos obrigatórios: email, name, age",
+        received: req.body,
+      });
+    
 
-    res.status(201).json(req.body);
+    }
+
+    const user = await prisma.user.create({
+      data: {
+        email: String(email),
+        name: String(name),
+        age: Number(age), // ✅ converte para Int
+      },
+    });
+
+    return res.status(201).json(user);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      error: "Erro ao cadastrar usuário",
+      details: error.message,
+    });
+  }
 });
-
 /**
  * Lista todos os usuários.
  * 

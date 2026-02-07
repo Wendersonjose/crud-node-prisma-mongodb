@@ -1,171 +1,173 @@
-# API de Gerenciamento de Usuários
+# 🚀 API de Cadastro de Usuários (CRUD)
 
-Esta é uma API RESTful simples desenvolvida em Node.js para gerenciar usuários. A aplicação utiliza o Express como framework web e o Prisma como ORM para interagir com um banco de dados MongoDB.
+![Badge em Desenvolvimento](https://img.shields.io/badge/Status-Em_Desenvolvimento-green)
+![NodeJS](https://img.shields.io/badge/Node.js-18.x-339933?style=flat&logo=node.js)
+![Express](https://img.shields.io/badge/Express-4.x-000000?style=flat&logo=express)
+![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=flat&logo=prisma)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=flat&logo=mongodb)
 
-## 🚀 Tecnologias Utilizadas
+> Uma API robusta e escalável desenvolvida para gerenciar o cadastro de usuários, utilizando as melhores práticas do ecossistema JavaScript.
 
-- **Node.js**: Plataforma de execução JavaScript.
-- **Express**: Framework web rápido e minimalista para Node.js.
-- **Prisma**: ORM (Object-Relational Mapping) moderno para Node.js e TypeScript.
-- **MongoDB**: Banco de dados NoSQL orientado a documentos.
+![Preview do Projeto](.github/assets/preview.png)
+
+---
+
+## 💻 Sobre o Projeto
+
+Este projeto é uma **API RESTful** desenvolvida como parte de um portfólio técnico fullstack. O objetivo principal é demonstrar a construção de um backend sólido utilizando **Node.js**, **Express**, **Prisma ORM** e **MongoDB**.
+
+A aplicação permite realizar operações completas de **CRUD** (Create, Read, Update, Delete) de usuários, servindo como base de dados para aplicações frontend modernas.
+
+### 🔗 Integração Fullstack
+
+Este backend foi projetado para trabalhar em conjunto com o frontend:
+
+👉 **Acesse o Frontend:** [Repositório React + Vite Frontend](https://github.com/Wendersonjose/crud-react-vite-frontend.git)
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+O projeto foi construído com as seguintes tecnologias:
+
+- **[Node.js](https://nodejs.org/)**: Ambiente de execução JavaScript server-side.
+- **[Express](https://expressjs.com/)**: Framework web rápido e minimalista.
+- **[Prisma ORM](https://www.prisma.io/)**: ORM moderno para facilitar a interação com o banco de dados.
+- **[MongoDB](https://www.mongodb.com/)**: Banco de dados NoSQL performático e flexível.
+- **JavaScript (ES Modules)**: Utilização de sintaxe moderna do JavaScript.
+
+---
 
 ## 📋 Pré-requisitos
 
-Certifique-se de ter instalado em sua máquina:
+Antes de começar, certifique-se de ter instalado em sua máquina:
 
-- [Node.js](https://nodejs.org/) (versão 18 ou superior recomendada)
-- [MongoDB](https://www.mongodb.com/) (ou uma string de conexão para um cluster MongoDB Atlas)
+*   [Node.js](https://nodejs.org/en/) (v18 ou superior)
+*   [Git](https://git-scm.com/)
+*   Uma instância do MongoDB (Local ou Atlas)
 
-## 🔧 Instalação e Configuração
+---
 
-1. **Clone o repositório**:
+## 🚀 Instalação e Execução
 
-   ```bash
-   git clone https://github.com/Wendersonjose/crud-node-prisma-mongodb.git
-   cd crud-node-prisma-mongodb
-   ```
+Siga o passo a passo abaixo para rodar a aplicação localmente:
 
-2. **Instale as dependências**:
-
-   ```bash
-   npm install
-   ```
-
-3. **Configure as variáveis de ambiente**:
-
-   Certifique-se de ter um arquivo `.env` na raiz do projeto com a seguinte variável definida:
-
-   ```env
-   DATABASE_URL="sua_string_de_conexao_mongodb_aqui"
-   ```
-
-   Exemplo: Exemplo: `DATABASE_URL="mongodb+srv://<username>:<password>@<cluster-url>/<database>?retryWrites=true&w=majority"`
-
-
-4. **Gere o cliente do Prisma**:
-
-   Como o esquema do Prisma foi definido, você precisa gerar os artefatos do cliente:
-
-   ```bash
-   npx prisma generate
-   ```
-
-## ▶️ Como Executar
-
-Para iniciar o servidor:
+### 1. Clone o repositório
 
 ```bash
-node server.js
+git clone https://github.com/Wendersonjose/crud-node-prisma-mongodb.git
+cd crud-node-prisma-mongodb
 ```
 
-Ou, se estiver usando o Node.js v18.11+ e quiser reiniciar automaticamente ao salvar alterações:
+### 2. Instale as dependências
+
+```bash
+npm install
+```
+
+### 3. Configuração do Banco de Dados
+
+Crie um arquivo `.env` na raiz do projeto e configure a string de conexão do MongoDB:
+
+```env
+DATABASE_URL="mongodb+srv://USUARIO:SENHA@cluster.mongodb.net/NOME_DO_BANCO?retryWrites=true&w=majority"
+```
+
+### 4. Configure o Prisma
+
+Gere os artefatos do Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+### 5. Execute a API
+
+Para iniciar o servidor em modo de desenvolvimento (com auto-reload):
 
 ```bash
 node --watch server.js
 ```
 
-O servidor iniciará na porta **3000**. Você verá a mensagem: `Server is running on port 3000`.
+Ou para produção:
 
-## 📚 Documentação da API
+```bash
+node server.js
+```
 
-### Usuários
-
-A API oferece operações CRUD completas para a entidade Usuário.
-
-#### Modelo de Dados (User)
-
-| Campo   | Tipo   | Descrição                          |
-| :------ | :----- | :--------------------------------- |
-| `id`    | String | Identificador único (gerado auto.) |
-| `email` | String | Endereço de e-mail (único)         |
-| `name`  | String | Nome do usuário                    |
-| `age`   | Int    | Idade do usuário                   |
+A API estará rodando em: `http://localhost:3000`
 
 ---
 
-### Endpoints
+## 📚 Documentação da API
 
-#### 1. Criar Usuário
+### Endpoints Disponíveis
 
-Cria um novo usuário no banco de dados.
+| Método | Rota | Descrição |
+|---|---|---|
+| **POST** | `/usuarios` | Cria um novo usuário |
+| **GET** | `/usuarios` | Lista todos os usuários |
+| **PUT** | `/usuarios/:id` | Atualiza um usuário existente |
+| **DELETE** | `/usuarios/:id` | Remove um usuário |
 
-- **URL:** `/usuarios`
-- **Método:** `POST`
-- **Corpo da Requisição (JSON):**
+#### 📝 Detalhes das Requisições
 
-  ```json
-  {
-    "email": "joao@exemplo.com",
-    "name": "João Silva",
-    "age": 30
-  }
-  ```
-
-- **Resposta de Sucesso (201 Created):** Retorna os dados enviados.
-
-#### 2. Listar Usuários
-
-Retorna uma lista de todos os usuários cadastrados.
-
-- **URL:** `/usuarios`
-- **Método:** `GET`
-- **Resposta de Sucesso (200 OK):**
-
-  ```json
-  [
+**1. Criar Usuário**
+*   **POST** `/usuarios`
+*   **Body:**
+    ```json
     {
-      "id": "64c9f...",
-      "email": "joao@exemplo.com",
-      "name": "João Silva",
-      "age": 30
-    },
-    ...
-  ]
-  ```
+      "email": "dev@exemplo.com",
+      "name": "Wenderson Dev",
+      "age": 28
+    }
+    ```
 
-#### 3. Atualizar Usuário
+**2. Listar Usuários**
+*   **GET** `/usuarios`
+*   **Response:** Array de objetos JSON contendo os usuários.
 
-Atualiza os dados de um usuário existente pelo seu ID.
+**3. Atualizar Usuário**
+*   **PUT** `/usuarios/:id`
+*   **Body:** (Envie apenas os campos que deseja alterar)
+    ```json
+    {
+      "name": "Wenderson Silva",
+      "age": 29
+    }
+    ```
 
-- **URL:** `/usuarios/:id`
-- **Método:** `PUT`
-- **Parâmetros de URL:** `id` (O ID do usuário)
-- **Corpo da Requisição (JSON):**
+**4. Deletar Usuário**
+*   **DELETE** `/usuarios/:id`
 
-  ```json
-  {
-    "email": "joao.novo@exemplo.com",
-    "name": "João Silva Editado",
-    "age": 31
-  }
-  ```
+---
 
-- **Resposta de Sucesso (200 OK):** Retorna os dados atualizados enviados.
+## 🦸 Autor
 
-#### 4. Deletar Usuário
+<a href="https://www.linkedin.com/in/wenderson-jose">
+ <img style="border-radius: 50%;" src="https://avatars.githubusercontent.com/u/108396531?v=4" width="100px;" alt=""/>
+ <br />
+ <sub><b>Wenderson José da Silva</b></sub>
+</a> <a href="https://www.linkedin.com/in/wenderson-jose" title="LinkedIn">🚀</a>
 
-Remove um usuário do banco de dados pelo seu ID.
+Feito com ❤️ por Wenderson José 👋🏽 Entre em contato!
 
-- **URL:** `/usuarios/:id`
-- **Método:** `DELETE`
-- **Parâmetros de URL:** `id` (O ID do usuário)
-- **Resposta de Sucesso (200 OK):**
+[![LinkedIn Badge](https://img.shields.io/badge/-Wenderson_José-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/wenderson-jose)](https://www.linkedin.com/in/wenderson-jose)
 
-  ```json
-  {
-    "message": "User deleted successfully"
-  }
-  ```
+---
 
-## 🛠️ Comandos Úteis do Prisma
+## 🤝 Contribuição
 
-- **`npx prisma studio`**: Abre uma interface GUI no navegador para visualizar e editar os dados do banco.
-- **`npx prisma db push`**: Sincroniza o esquema do Prisma com o banco de dados (útil para prototipagem rápida com MongoDB).
+Contribuições são sempre bem-vindas!
 
-## 🤝 Como Contribuir
+1.  Faça um **fork** do projeto.
+2.  Crie uma nova branch com as suas alterações: `git checkout -b my-feature`
+3.  Salve as alterações e crie uma mensagem de commit contando o que você fez: `git commit -m "feature: My new feature"`
+4.  Envie as suas alterações: `git push origin my-feature`
+5.  Abra um **Pull Request**.
 
-1. **Faça um Fork** do projeto.
-2. **Crie uma Branch** para sua feature (`git checkout -b feature/MinhaFeature`).
-3. **Commit** suas mudanças (`git commit -m 'Adiciona funcionalidade X'`).
-4. **Push** para a Branch (`git push origin feature/MinhaFeature`).
-5. **Abra um Pull Request**.
+---
+
+## 📝 Licença
+
+Este projeto está sob a licença [MIT](./LICENSE).
